@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>來企呷飯｜瀏覽器自測</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f8f6ef;
+      color: #183d39;
+      font:
+        16px/1.55 system-ui,
+        'PingFang TC',
+        sans-serif;
+    }
+    main {
+      width: min(1080px, 92%);
+      margin: 32px auto;
+    }
+    h1 {
+      font-size: clamp(23px, 3.5vw, 34px);
+      margin: 8px 0;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 4px 0 12px;
+    }
+    p {
+      font-size: 14px;
+      color: #506860;
+    }
+    b {
+      color: #16745d;
+    }
+    button {
+      padding: 10px 18px;
+      background: #08775f;
+      border: 0;
+      color: white;
+      font: inherit;
+      border-radius: 14px;
+    }
+    button:disabled {
+      opacity: 0.65;
+    }
+    button:enabled {
+      cursor: pointer;
+    }
+    section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 18px 0 0;
+    }
+    article {
+      background: #fffefa;
+      border-radius: 22px;
+      border: 1px solid #e4dcca;
+      padding: 18px;
+      min-width: 0;
+    }
+    ol {
+      padding-left: 24px;
+      font-size: 14px;
+      margin: 0;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .fail {
+      color: #ac3f27;
+    }
+    .view {
+      height: 340px;
+      overflow: hidden;
+      position: relative;
+      background: #e8e8dd;
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+    iframe {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform-origin: top left;
+      border: none;
+    }
+    progress {
+      width: 100%;
+      height: 10px;
+      accent-color: #0d8168;
+    }
+    #summary {
+      margin: 15px 0 0;
+      font-size: 18px;
+    }
+    code {
+      font-size: 12px;
+    }
+    @media (max-width: 760px) {
+      section {
+        grid-template-columns: 1fr;
+      }
+      main {
+        margin: 16px auto;
+      }
+      article {
+        padding: 14px;
+      }
+    }
+  </style>
+  <main>
+    <b>來企呷飯　/　瀏覽器自測</b>
+    <h1>從點餐到清桌，試跑兩種畫面</h1>
+    <p>
+      使用本頁內建的測試資料，不會送出真實訂單。請讓此頁保持在前景，切到背景時瀏覽器可能暫停測試。
+    </p>
+    <button id="again">再測一次</button>
+    <h2 id="summary" role="status">準備中</h2>
+    <progress max="16" value="0"></progress>
+    <section>
+      <article>
+        <h2>桌機　1440 × 940</h2>
+        <ol></ol>
+        <div class="view"></div>
+      </article>
+      <article>
+        <h2>手機寬度　390 × 844</h2>
+        <ol></ol>
+        <div class="view"></div>
+      </article>
+    </section>
+    <p>
+      下方預覽縮小呈現，測試時使用標示的畫面寬度。這裡檢查操作、可見性和頁面寬度，實際觸控與原生全螢幕需另測。
+    </p>
+    <code>離線版 SHA-256 前 12 碼　__REVISION__</code>
+  </main>
+  <script>
+    const raw = '__APPLICATION__'
+    const unpack = () =>
+      new TextDecoder().decode(Uint8Array.from(atob(raw), (c) => c.charCodeAt(0)))
+    const launch = document.getElementById('again'),
+      statusText = document.getElementById('summary'),
+      meter = document.querySelector('progress')
+    const sleep = (n) => new Promise((r) => setTimeout(r, n))
+    const assert = (test, detail) => {
+      if (!test) throw new Error(detail)
+    }
+    async function until(fn, message) {
+      const start = Date.now()
+      while (!fn()) {
+        if (Date.now() - start > 9000) throw new Error(message)
+        await sleep(60)
+      }
+    }
+    async function run(article, phone) {
+      const w = phone ? 390 : 1440,
+        h = phone ? 844 : 940
+      const preview = article.querySelector('.view'),
+        list = article.querySelector('ol')
+      list.replaceChildren()
+      const frame = document.createElement('iframe')
+      frame.title = phone ? '手機寬度自測畫面' : '桌機自測畫面'
+      frame.width = w
+      frame.height = h
+      preview.replaceChildren(frame)
+      const fit = () => {
+        const scale = Math.min(preview.clientWidth / w, 400 / h)
+        preview.style.height = Math.ceil(h * scale) + 'px'
+        frame.style.transform = 'scale(' + scale + ') translateX(-50%)'
+      }
+      fit()
+      const observer = new ResizeObserver(fit)
+      observer.observe(preview)
+      const log = (label, fail = false) => {
+        const line = document.createElement('li')
+        line.textContent = (fail ? '未通過　' : '通過　') + label
+        if (fail) line.className = 'fail'
+        list.append(line)
+        if (!fail) {
+          meter.value++
+          statusText.textContent = '進行中　' + meter.value + ' / 16'
+        }
+      }
+      let part = '離線啟動'
+      try {
+        frame.srcdoc = unpack()
+        await until(() => frame.contentDocument?.querySelector('.cards button'), '找不到餐廳清單')
+        const d = frame.contentDocument
+        const q = (s) => d.querySelector(s)
+        const show = (el) =>
+          !!el &&
+          el.getClientRects().length > 0 &&
+          frame.contentWindow.getComputedStyle(el).visibility !== 'hidden'
+        const btn = (pat, root = 'body') =>
+          Array.from(d.querySelectorAll(root + ' button')).find(
+            (e) =>
+              show(e) &&
+              !e.disabled &&
+              pat.test(e.textContent.trim() + ' ' + (e.getAttribute('aria-label') || '')),
+          )
+        const view = (sel, pat) => show(q(sel)) && pat.test(q(sel).textContent)
+        const check = () => {
+          assert(
+            d.documentElement.scrollWidth <= d.documentElement.clientWidth + 1,
+            '頁面超出畫面寬度',
+          )
+          assert(frame.contentWindow.innerWidth === w, '視窗寬度不符')
+        }
+        // An iframe can commit a reactive update after the parent's microtask.
+        // Observe the actual UI transition, including short loading states.
+        const interact = (el, verifyPending) =>
+          new Promise((resolve, reject) => {
+            let busySeen = false
+            const win = frame.contentWindow
+            const observer = new win.MutationObserver(() => {
+              const busy = q('.reset').disabled
+              if (busy) {
+                if (
+                  view('.request-status', /處理中/) &&
+                  q('main').hasAttribute('inert') &&
+                  q('main').getAttribute('aria-busy') === 'true'
+                )
+                  busySeen = true
+                return
+              }
+              if (!verifyPending || busySeen) finish()
+            })
+            const finish = (error) => {
+              observer.disconnect()
+              clearTimeout(timeout)
+              if (error) reject(new Error(error))
+              else resolve()
+            }
+            const timeout = setTimeout(() => {
+              if (q('.reset').disabled) finish('操作未完成')
+              else if (verifyPending && !busySeen) finish('未觀察到送單中的狀態和防連按')
+              else finish()
+            }, 9000)
+            observer.observe(d.body, {
+              subtree: true,
+              attributes: true,
+              childList: true,
+              characterData: true,
+            })
+            el.click()
+          })
+        const click = async (pat, root, verifyPending = false) => {
+          const el = btn(pat, root)
+          assert(el, '沒有可按的 ' + pat.source)
+          await interact(el, verifyPending)
+          if (verifyPending)
+            assert(
+              !q('main').hasAttribute('inert') && !q('.request-status').textContent.trim(),
+              '送單後尚未恢復操作',
+            )
+          check()
+        }
+        const staff = async () => {
+          if (phone) await click(/^櫃位與場務/, 'nav')
+        }
+        const customer = async () => {
+          if (phone) await click(/^顧客/, 'nav')
+        }
+        check()
+        assert(show(q('aside')) !== phone && show(q('nav')) === phone, '角色版面不符')
+        await until(() => btn(/前往座位區/), '環景未就緒')
+        log('離線啟動、角色版面與頁寬')
+        part = '環景與選店'
+        await click(/前往座位區/)
+        await until(() => btn(/前往點餐櫃位/), '第二站地標未出現')
+        await click(/前往點餐櫃位/)
+        await until(() => btn(/小熊咖哩屋/, '.panorama'), '找不到咖哩櫃位')
+        await click(/上一個櫃位/)
+        await until(() => btn(/阿福牛肉麵/, '.panorama'), '櫃位未轉向牛肉麵')
+        await click(/阿福牛肉麵/, '.panorama')
+        assert(view('.meal', /紅燒牛肉麵/), '餐點錯誤')
+        log('環景移動、轉向與菜單')
+        part = '備註與選位'
+        const input = q('.guest input[maxlength]')
+        input.value = '<b id="unsafe">不要蔥</b>' + 'A'.repeat(55)
+        input.dispatchEvent(new frame.contentWindow.Event('input', { bubbles: true }))
+        if (phone) {
+          const box = q('.sticky').getBoundingClientRect()
+          assert(box.bottom <= h && box.bottom > h - 65, '主要按鈕未固定於畫面內')
+        }
+        await click(/以測試手機/)
+        assert(!q('#unsafe') && view('.guest', /不要蔥/), '備註未當作純文字')
+        await staff()
+        await click(/模擬滿座/)
+        await customer()
+        log('長備註純文字與選位')
+        part = '候位順位'
+        await click(/加入候位/)
+        await click(/取消候位/)
+        await click(/返回桌位/)
+        await click(/加入候位/)
+        assert(view('.guest', /前面 1 組/), '重排插隊')
+        await staff()
+        await click(/釋出一桌/)
+        await customer()
+        assert(!btn(/確認送單/) && view('.guest', /前面 0 組/), '第一桌分配錯誤')
+        await staff()
+        await click(/釋出一桌/)
+        await customer()
+        await click(/確認送單/, 'body', true)
+        assert(view('.ticket', /等待接單/) && !view('.ticket', /\d\d:\d\d/), '未接單時提前顯示時間')
+        log('重排、兩次釋桌、送單中與完成')
+        part = '查詢及延遲'
+        await click(/查訂單/)
+        await click(/驗證並查看訂單/)
+        assert(view('.ticket', /A17/), '查單資料錯誤')
+        await staff()
+        await click(/^接單\s*$/)
+        await click(/^\+50 分/)
+        await customer()
+        assert(view('.ticket', /待更新/), '預估未失效')
+        await staff()
+        await click(/延後 5 分/)
+        await customer()
+        assert(view('.ticket', /12:55/), '更新時間錯誤')
+        log('查單、過期預估與延後')
+        part = '查核與付款'
+        await staff()
+        await click(/餐點備妥/)
+        await click(/^\+10 分/)
+        assert(!btn(/確認離席/), '未付款就能結案')
+        await click(/核實未領餐/)
+        await click(/確認尚未到場/)
+        assert(!btn(/確認離席/) && btn(/核對付款/), '付款入口消失')
+        await click(/^\+5 分/)
+        await click(/核實已入座/)
+        await click(/付款失敗/)
+        assert(view('.error', /付款失敗/) && btn(/核對付款/), '付款失敗後無法重試')
+        await click(/核對付款/)
+        assert(!q('.error') && !btn(/核對付款/), '付款重試後仍有錯誤或重複付款入口')
+        log('未領、未入座、付款失敗再重試')
+        part = '占位換桌'
+        await customer()
+        await click(/桌位被占用/)
+        await staff()
+        await click(/^\+5 分/)
+        await click(/釋出一桌/)
+        await click(/核實換桌/)
+        await customer()
+        assert(
+          view('.ticket', /A17/) && view('.ticket', /T02/) && view('.ticket', /13:55/),
+          '換桌補時或取餐號錯誤',
+        )
+        log('A17 保留，T02 補回五分鐘')
+        part = '離席與清潔'
+        await staff()
+        await click(/^T02 確認離席/)
+        await click(/^T02 清潔完成/)
+        assert(view('.messages', /T02.*重新開放/), '未重新開放')
+        await customer()
+        assert(view('.guest h1', /謝謝光臨/), '未完成訂單')
+        log('離席、清潔與重新開放')
+      } catch (e) {
+        log(part + ' · ' + e.message, true)
+      } finally {
+        observer.disconnect()
+      }
+    }
+    async function start() {
+      launch.disabled = true
+      meter.value = 0
+      statusText.textContent = '執行中'
+      await Promise.all([...document.querySelectorAll('article')].map((a, i) => run(a, i === 1)))
+      statusText.textContent =
+        (meter.value === 16 ? '全部通過' : '請檢查未通過項目') + '　' + meter.value + ' / 16'
+      launch.disabled = false
+    }
+    launch.onclick = start
+    if (!raw.startsWith('__')) start()
+    else {
+      launch.disabled = true
+      statusText.textContent = '請先執行 npm run check:offline 產生離線自測頁。'
+    }
+  </script>
+</html>
