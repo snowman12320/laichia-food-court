@@ -291,6 +291,7 @@ async function run(action: string, arg?: string | number) {
     :class="{ 'staff-view': role }"
   >
     <section class="guest">
+      <p class="roletitle">顧客端　家長的手機畫面</p>
       <div class="line">
         <small class="tag">顧客　/　{{ s.party }} 人</small
         ><small
@@ -528,6 +529,7 @@ async function run(action: string, arg?: string | number) {
       </p>
     </section>
     <aside>
+      <p class="roletitle staff">店家端　櫃位與場務</p>
       <article class="control">
         <div class="line">
           <b>模擬時間</b><strong>{{ clock(s.now) }}</strong>

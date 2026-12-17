@@ -48,8 +48,8 @@
 | `npm test` | 25 項規則、4 項導覽、10 項新增情境 | 39／39 |
 | `npm run build` | Nuxt 靜態建置 | 通過 |
 | `./node_modules/.bin/vue-tsc --noEmit --project .nuxt/tsconfig.app.json` | 型別檢查 | 通過 |
-| `npm run offline` | 打包成單一 `LaiChia.html` | 通過，SHA-256 `66a40aab…07ffd91` |
-| `npm run check:offline` | 產生內嵌自測頁 `LaiChia-Check.html` | 通過，SHA-256 `a63abe23…41cb8db1` |
+| `npm run offline` | 打包成單一 `LaiChia.html` | 通過，SHA-256 `35b7f4a5…e875469d`（2026-12-17 加上電腦版角色標示後重建） |
+| `npm run check:offline` | 產生內嵌自測頁 `LaiChia-Check.html` | 通過，SHA-256 `c41a2b74…3050eadb` |
 | `npm run ui` | 模擬 DOM，9 組流程 | 9 組 PASS |
 | `npm run test:panorama` | 環景拖曳、縮放、三店、全螢幕替代（3 種畫布） | 3 組 PASS |
 | `npm run test:court` | 3D 走道繞行、小地圖、選店（2 種寬度） | 2 組 PASS |
@@ -78,4 +78,4 @@ npm run e2e
 npm run test:mobile
 ```
 
-`npm run offline` 會覆寫根目錄的 `LaiChia.html`。本次重建結果與交件檔逐位元相同。
+`npm run offline` 會覆寫根目錄的 `LaiChia.html`。2026-12-17 電腦版加上「顧客端／店家端」標示後重建，上表各層測試全部重跑通過。

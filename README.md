@@ -7,7 +7,7 @@
 | 先看 | 再試 | 想深入 |
 | --- | --- | --- |
 | ▶ [1 分鐘介紹影片](videos/LaiChia-Short.mp4)：動畫圖解看重點（有旁白，另附 [字幕](videos/LaiChia-Short.srt)） | 🖱 [LaiChia.html](LaiChia.html)：下載後用 Chrome 或 Safari 直接開，免安裝、免帳號 | 💻 原始碼：[app/app.vue](app/app.vue) → [app/utils/engine.ts](app/utils/engine.ts) |
-| 🎬 [操作示範影片](videos/LaiChia-Steps.mp4)：分 9 步看 `LaiChia.html` 實際怎麼操作（有旁白，另附 [字幕](videos/LaiChia-Steps.srt)）· 📸 下方 7 張截圖 | 📋 下方「五步試一筆訂單」 | 📄 [產品提案（1 頁 PDF）](docs/LaiChia-Proposal.pdf) · [評閱對照與風險](docs/REVIEW.md) |
+| 🎬 [操作示範影片](videos/LaiChia-Steps.mp4)：分 9 步看 `LaiChia.html` 實際怎麼操作（有旁白與背景音樂，另附 [字幕](videos/LaiChia-Steps.srt)）· 📸 下方 7 張截圖 | 📋 下方「五步試一筆訂單」 | 📄 [產品提案（1 頁 PDF）](docs/LaiChia-Proposal.pdf) · [評閱對照與風險](docs/REVIEW.md) |
 | | ✅ [驗收紀錄與重跑指令](docs/TEST.md) | 🤝 [AI 協作與本人決策](docs/AI.md) |
 
 > GitHub 網頁不會執行應用程式：點進 `LaiChia.html` 後按右上角下載鍵（Download raw file），再用 Chrome 或 Safari 開啟。

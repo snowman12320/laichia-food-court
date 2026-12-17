@@ -337,6 +337,29 @@ nav,
 .mobiletip {
   display: none;
 }
+.roletitle {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #08755d;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.roletitle.staff {
+  background: #c4511f;
+}
+.guest,
+aside {
+  border-radius: 22px;
+  outline: 2px dashed rgba(8, 117, 93, 0.35);
+  outline-offset: 8px;
+}
+aside {
+  outline-color: rgba(196, 81, 31, 0.45);
+}
 @media (max-width: 900px) {
   main {
     grid-template-columns: minmax(0, 1fr) 315px;
@@ -375,6 +398,13 @@ nav,
   .staff-view .guest,
   .location {
     display: none;
+  }
+  .roletitle {
+    display: none;
+  }
+  .guest,
+  aside {
+    outline: none;
   }
   .mobiletip {
     display: block;
