@@ -4,6 +4,16 @@
 
 **▶ 線上試用：[snowman12320.github.io/laichia-food-court/](https://snowman12320.github.io/laichia-food-court/)**（免安裝、免帳號，電腦或手機瀏覽器直接開）
 
+### ▶ 1 分鐘介紹影片
+
+https://github.com/user-attachments/assets/9c11b33d-c2d2-47a8-8414-dc1085e93361
+
+### ▶ 操作示範影片（分 9 步看實際操作）
+
+https://github.com/user-attachments/assets/393c8aaa-dcdb-47db-b387-e0a215fc54bd
+
+> 影片有旁白與背景音樂，播放時請開聲音。原始高畫質檔與字幕在 [videos/](videos/)。
+
 選好餐、先確認桌位才送單；餐點備妥才開始算 60 分鐘。回到桌邊若被人坐走，場務換桌時**取餐號不變、只補回等待的分鐘、不會再收一次錢**。
 
 前端工程初試作品 · Nuxt 4 ／ Vue 3 ／ TypeScript · 單館三店、一次一家的離線前端原型（無後端）
