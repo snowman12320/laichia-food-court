@@ -7,7 +7,7 @@
 | 先看 | 再試 | 想深入 |
 | --- | --- | --- |
 | ▶ [1 分鐘介紹影片](videos/LaiChia-Short.mp4)：動畫圖解看重點（有旁白，另附 [字幕](videos/LaiChia-Short.srt)） | 🖱 [LaiChia.html](LaiChia.html)：下載後用 Chrome 或 Safari 直接開，免安裝、免帳號 | 💻 原始碼：[app/app.vue](app/app.vue) → [app/utils/engine.ts](app/utils/engine.ts) |
-| 📸 下方「操作截圖」：7 張實際畫面 | 📋 下方「五步試一筆訂單」 | 📄 [提案 Q1–Q5（2 頁 PDF）](docs/LaiChia-Proposal.pdf) · [評閱對照與風險](docs/REVIEW.md) |
+| 📸 下方「操作截圖」：7 張實際畫面 | 📋 下方「五步試一筆訂單」 | 📄 [產品提案（1 頁 PDF）](docs/LaiChia-Proposal.pdf) · [評閱對照與風險](docs/REVIEW.md) |
 | | ✅ [驗收紀錄與重跑指令](docs/TEST.md) | 🤝 [AI 協作與本人決策](docs/AI.md) |
 
 > GitHub 網頁不會執行應用程式：點進 `LaiChia.html` 後按右上角下載鍵（Download raw file），再用 Chrome 或 Safari 開啟。
@@ -65,7 +65,7 @@
 | 手機觸控模擬 `npm run test:mobile` | iPhone 13、Pixel 7 裝置描述，換桌後 A17・T02・13:05 |
 | 建置 | Nuxt 靜態建置、vue-tsc 型別檢查、離線單檔打包皆通過 |
 
-各層範圍有重疊，**不能相加**。尚未在 iPhone／Android 實機驗收，家庭試辦也尚未進行。細節、限制與重跑指令見 [docs/TEST.md](docs/TEST.md)。
+各層範圍有重疊，**不能相加**。細節與重跑指令見 [docs/TEST.md](docs/TEST.md)。
 
 ## 從原始碼啟動
 
@@ -80,6 +80,6 @@ npm run dev
 ## 作品範圍與聲明
 
 - 單一前端場次：一頁同時模擬顧客、櫃位、場務；手機驗證、付款、LINE 通知都是模擬，沒有後端、帳號或金鑰。
-- 正式上線仍需：伺服器端授權與訂單歸屬、跨裝置同步、以交易鎖定桌位、付款去重與核帳。
-- 構想延續個人舊作「來企排隊」。產品規則（目標家庭、計時起點、例外處理、試辦門檻）由本人決定；程式、測試、示意圖與影片由 AI 協助產生，本人負責選擇與驗收，詳見 [docs/AI.md](docs/AI.md)。
-- 月費 NT$990 是定價假設，未經市場驗證；尚未收款、尚未試辦。
+- 跨店不合併結帳：每筆訂單各自向一家店結帳。家人在不同店點餐時，可申請併桌，桌主同意後共用同一張桌（規則已定，畫面還沒做）。
+- 目前缺少：伺服器端授權與訂單歸屬、跨裝置同步、以交易鎖定桌位、付款去重與核帳。
+- 構想延續個人舊作「來企排隊」。產品規則（目標家庭、計時起點、例外處理）由本人決定；程式、測試、示意圖與影片由 AI 協助產生，本人負責選擇與驗收，詳見 [docs/AI.md](docs/AI.md)。

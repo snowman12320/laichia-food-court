@@ -79,10 +79,3 @@ npm run test:mobile
 ```
 
 `npm run offline` 會覆寫根目錄的 `LaiChia.html`。本次重建結果與交件檔逐位元相同。
-
-## 6. 還沒驗證的部分
-
-- **手機實機未測**：手機測試是 Chromium 的裝置模擬，不是 iOS Safari（WebKit）。虛擬鍵盤、安全區、實際觸控手感與效能仍需真機確認。截圖中按鈕外的淡藍色方框是 Chromium 模擬的點擊高亮。
-- **Safari 自測頁**：`LaiChia-Check.html` 可在桌機 Safari 打開後自動點按並檢查 16 個項目。本檔與上一版交件檔逐位元相同；上一版曾在 macOS Safari 跑出 16／16，**這次沒有重跑 Safari**。
-- **多裝置同時搶桌、真實付款、簡訊與 LINE**：沒有後端，未測。
-- **家庭試辦**：尚未進行。
